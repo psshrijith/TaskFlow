@@ -1,7 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faSearch } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../components/Modal";
 import TaskList from "../components/TaskList";
@@ -11,7 +10,6 @@ import { fetchTasksRequest, deleteTaskRequest } from "../store/slices/taskSlice"
 import Loader from "../components/Loader";
 
 const Dashboard = () => {
-  const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
   const token =
@@ -43,10 +41,6 @@ const Dashboard = () => {
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(event.target.value);
-  };
-
-  const handleView = (taskId: string | number) => {
-    navigate(`/task/${taskId}`);
   };
 
   return (
@@ -98,7 +92,6 @@ const Dashboard = () => {
         <TaskList
           tasks={filteredTasks}
           handleDeleteTask={handleDeleteTask}
-          handleView={handleView}
         />
       ) : (
         <EmptyState

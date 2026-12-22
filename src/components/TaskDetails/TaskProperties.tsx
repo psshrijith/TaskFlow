@@ -1,24 +1,13 @@
 import { FormattedMessage, useIntl } from "react-intl";
 import type { Priority, Task, TaskStatus } from "../../types/types";
 import Dropdown from "../DropDown";
+import { priorityConfig, statusConfig } from "../../utils/taskStyles";
 
 type TaskPropertiesProps = {
   task: Task;
   isEditing: boolean;
   onStatusChange: (status: TaskStatus) => void;
   onPriorityChange: (priority: Priority) => void;
-};
-
-const statusClassNames = {
-  todo: "border-gray-500/30 bg-gray-500/10 text-gray-300",
-  "in-progress": "border-amber-400/30 bg-amber-400/10 text-amber-200",
-  done: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
-};
-
-const priorityClassNames = {
-  high: "text-rose-300",
-  medium: "text-amber-200",
-  low: "text-sky-200",
 };
 
 const TaskProperties = ({
@@ -28,6 +17,8 @@ const TaskProperties = ({
   onPriorityChange,
 }: TaskPropertiesProps) => {
   const intl = useIntl();
+  const statusStyle = statusConfig[task.taskStatus] ?? statusConfig.todo;
+  const priorityStyle = priorityConfig[task.priority] ?? priorityConfig.medium;
   const statusOptions: { label: string; value: TaskStatus }[] = [
     { label: intl.formatMessage({ id: "task.status.todo" }), value: "todo" },
     {
@@ -67,11 +58,10 @@ const TaskProperties = ({
           </div>
         ) : (
           <span
-            className={`mt-2 inline-flex rounded-full border px-2.5 py-1 text-xs ${statusClassNames[task.taskStatus]}`}
+            className={`mt-2 inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle.badge}`}
           >
-            {intl.formatMessage({
-              id: `task.status.${task.taskStatus === "in-progress" ? "inProgress" : task.taskStatus}`,
-            })}
+            <span className={`h-1.5 w-1.5 rounded-full ${statusStyle.dot}`} />
+            {intl.formatMessage({ id: statusStyle.key })}
           </span>
         )}
       </div>
@@ -91,9 +81,9 @@ const TaskProperties = ({
           </div>
         ) : (
           <p
-            className={`mt-2 text-sm font-medium ${priorityClassNames[task.priority]}`}
+            className={`mt-2 text-sm font-medium ${priorityStyle.text}`}
           >
-            {intl.formatMessage({ id: `task.priority.${task.priority}` })}
+            {intl.formatMessage({ id: priorityStyle.key })}
           </p>
         )}
       </div>

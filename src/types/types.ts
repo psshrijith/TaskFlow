@@ -21,7 +21,6 @@ export type TaskCardProps = {
   status: TaskStatus;
   dueDate: string;
   handleDeleteTask?: (taskId: string) => void;
-  handleView?: (taskId: string | number) => void;
 };
 
 export interface SupabaseUser {
