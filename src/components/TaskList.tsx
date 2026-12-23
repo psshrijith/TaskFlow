@@ -8,7 +8,7 @@ type TaskListProps = {
 const TaskList = ({tasks, handleDeleteTask}: TaskListProps) => {
 
   return (
-    <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4 p-4">
       {tasks.map((task) => (
         <TaskCard
           key={task.id}
