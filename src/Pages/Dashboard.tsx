@@ -6,8 +6,9 @@ import Modal from "../components/Modal";
 import TaskBoard from "../components/TaskBoard";
 import EmptyState from "../components/EmptyState";
 import type { RootState, AppDispatch } from "../store";
-import { fetchTasksRequest, deleteTaskRequest } from "../store/slices/taskSlice";
+import { fetchTasksRequest, deleteTaskRequest, updateTaskRequest } from "../store/slices/taskSlice";
 import Loader from "../components/Loader";
+import type { TaskStatus } from "../types/types";
 
 const Dashboard = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -37,6 +38,11 @@ const Dashboard = () => {
 
   const handleDeleteTask = (id: string | number) => {
     dispatch(deleteTaskRequest({ token: token || '', id: String(id) }));
+  };
+
+  const handleMoveTask = (id: string, status: TaskStatus) => {
+    dispatch(updateTaskRequest({id: id, changes: {taskStatus: status}, token: token || undefined}))
+    console.log("Move", id, "to", status);
   };
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,6 +98,7 @@ const Dashboard = () => {
         <TaskBoard
           tasks={filteredTasks}
           handleDeleteTask={handleDeleteTask}
+          handleMoveTask={handleMoveTask}
         />
       ) : (
         <EmptyState
