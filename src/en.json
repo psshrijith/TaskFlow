@@ -25,6 +25,7 @@
     "task.priority.low": "Low",
     "task.deleteTask": "Delete task",
     "task.overdue": "Overdue",
+    "board.emptyColumn": "No tasks here",
     "task.back": "← Back",
     "task.backToDashboard": "← Back to dashboard",
     "task.notFound": "Task not found",

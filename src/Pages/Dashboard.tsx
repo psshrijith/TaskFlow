@@ -3,7 +3,7 @@ import { faPlus, faSearch } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../components/Modal";
-import TaskList from "../components/TaskList";
+import TaskBoard from "../components/TaskBoard";
 import EmptyState from "../components/EmptyState";
 import type { RootState, AppDispatch } from "../store";
 import { fetchTasksRequest, deleteTaskRequest } from "../store/slices/taskSlice";
@@ -89,7 +89,7 @@ const Dashboard = () => {
       {isLoading ? (
         <Loader message="Loading tasks..." />
       ) : filteredTasks.length > 0 ? (
-        <TaskList
+        <TaskBoard
           tasks={filteredTasks}
           handleDeleteTask={handleDeleteTask}
         />
