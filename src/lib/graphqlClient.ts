@@ -1,3 +1,4 @@
+import { getValidToken } from "../utils/getValidToken";
 import { handleForceLogout } from "../utils/handleForceLogout";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
@@ -15,7 +16,7 @@ export async function fetchGraphQL<T = unknown>(
   userToken?: string
 ): Promise<T> {
   const endpoint = HASURA_URL || `${SUPABASE_URL}/graphql/v1`;
-  const authToken = userToken || SUPABASE_ANON_KEY;
+  const authToken = userToken ? await getValidToken(userToken) : SUPABASE_ANON_KEY;
 
   const response = await fetch(endpoint, {
     method: "POST",

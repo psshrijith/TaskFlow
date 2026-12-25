@@ -1,7 +1,15 @@
+import { getValidToken } from "../utils/getValidToken";
 import { handleForceLogout } from "../utils/handleForceLogout";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+
+type Session = { access_token: string; refresh_token: string };
+
+const saveSession = (session: Session) => {
+  localStorage.setItem("supabase_token", session.access_token);
+  localStorage.setItem("supabase_refresh_token", session.refresh_token);
+};
 
 export const authService = {
   async signUp(email: string, password: string, name?: string, phone?: string) {
@@ -24,9 +32,9 @@ export const authService = {
     if (!response.ok) throw new Error(data.error_description || data.msg || "Sign up failed");
     
     if (data.access_token) {
-      localStorage.setItem("supabase_token", data.access_token);
+      saveSession(data);
     } else if (data.session?.access_token) {
-      localStorage.setItem("supabase_token", data.session.access_token);
+      saveSession(data.session);
     }
     return data;
   },
@@ -48,9 +56,30 @@ export const authService = {
     if (!response.ok) throw new Error(data.error_description || data.msg || "Sign in failed");
     
     if (data.access_token) {
-      localStorage.setItem("supabase_token", data.access_token);
+      saveSession(data);
     }
     return data;
+  },
+
+  async refreshSession(): Promise<string | null> {
+    const refreshToken = localStorage.getItem("supabase_refresh_token");
+    if (!refreshToken) return null;
+
+    const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ refresh_token: refreshToken }),
+    });
+
+    if ([400, 401, 403].includes(response.status)) return null;
+    if (!response.ok) throw new Error("Could not refresh your session. Please try again.");
+
+    const data = (await response.json()) as Session;
+    saveSession(data);
+    return data.access_token;
   },
 
   async signOut() {
@@ -64,6 +93,7 @@ export const authService = {
         },
       });
       localStorage.removeItem("supabase_token");
+      localStorage.removeItem("supabase_refresh_token");
     }
   },
 
@@ -72,11 +102,12 @@ export const authService = {
   },
 
   async getCurrentUser(token: string) {
+    const validToken = await getValidToken(token);
     const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       method: "GET",
       headers: {
         apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${validToken}`,
       },
     });
 

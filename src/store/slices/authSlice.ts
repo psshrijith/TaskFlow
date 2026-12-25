@@ -51,6 +51,7 @@ const authSlice = createSlice({
       state.token = null;
       state.user = { id: "", email: "" };
       localStorage.removeItem("supabase_token");
+      localStorage.removeItem("supabase_refresh_token");
     },
     signinRequest: (state, action: PayloadAction<{email: string, password: string}>) => {
       void action;
