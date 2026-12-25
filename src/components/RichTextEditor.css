@@ -2,7 +2,7 @@
 .ProseMirror {
   min-height: 150px;
   padding: 0.5rem;
-  color: #e5e7eb;
+  color: var(--ink);
   font-size: 0.875rem;
   line-height: 1.5;
   outline: none;
@@ -43,15 +43,15 @@
 }
 
 .ProseMirror code {
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
   padding: 0.2rem 0.4rem;
   border-radius: 0.25rem;
   font-family: monospace;
-  color: #fca5a5;
+  color: var(--danger);
 }
 
 .ProseMirror pre {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
   padding: 0.75rem;
   border-radius: 0.5rem;
   overflow-x: auto;
@@ -68,7 +68,7 @@
   border-left: 3px solid rgba(59, 130, 246, 0.5);
   padding-left: 1rem;
   margin: 0.5rem 0;
-  color: #9ca3af;
+  color: var(--muted);
   font-style: italic;
 }
 
@@ -94,7 +94,7 @@
 .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
-  color: #6b7280;
+  color: var(--faint);
   pointer-events: none;
   height: 0;
 }

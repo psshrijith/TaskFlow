@@ -34,10 +34,10 @@ const TaskHeader = ({
           onChange={onTitleChange}
           inputClassName="text-3xl font-semibold tracking-tight sm:text-4xl"
           renderValue={(title) => (
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
           )}
         />
-        {titleError && <p className="mt-2 text-sm text-red-400">{titleError}</p>}
+        {titleError && <p className="mt-2 text-sm text-danger">{titleError}</p>}
       </div>
 
       <EditActions isEditing={isEditing} onEdit={onEdit} onSave={onSave} onCancel={onCancel} />

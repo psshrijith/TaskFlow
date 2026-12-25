@@ -10,10 +10,10 @@ const ModalFooter = ({
 }: ModalFooterProps) => {
 
   return (
-    <div className="flex items-center justify-end gap-3 border-t border-white/10 bg-zinc-950/95 px-6 py-4 sm:px-8">
+    <div className="flex items-center justify-end gap-3 border-t border-ink/10 bg-page/95 px-6 py-4 sm:px-8">
       <button
         type="button"
-        className="rounded-lg border border-transparent px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:border-white/10 hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/20"
+        className="rounded-lg border border-transparent px-4 py-2.5 text-sm font-medium text-muted transition hover:border-ink/10 hover:bg-ink/5 hover:text-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
         onClick={() => setIsOpenModal(false)}
       >
         Cancel
@@ -23,7 +23,7 @@ const ModalFooter = ({
         type="button"
         onClick={handleCreateTask}
         disabled={disabled}
-        className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-gray-950 shadow-sm shadow-white/10 transition hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-zinc-950 disabled:cursor-not-allowed disabled:bg-gray-800 disabled:text-gray-500 disabled:shadow-none"
+        className="rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-page shadow-sm transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-ink/40 focus:ring-offset-2 focus:ring-offset-page disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-faint disabled:shadow-none"
       >
         Create task
       </button>

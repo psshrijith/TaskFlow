@@ -27,16 +27,16 @@ const RichTextEditor = ({ value, onChange, disabled = false }: RichTextEditorPro
   }
 
   return (
-    <div className="rounded-lg border border-gray-700 bg-gray-800">
+    <div className="rounded-lg border border-ink/10 bg-ink/10">
       {/* Toolbar */}
-      <div className="flex gap-1 border-b border-gray-700 bg-gray-900 p-2">
+      <div className="flex gap-1 border-b border-ink/10 bg-card p-2">
         <button
           onClick={() => editor.chain().focus().toggleBold().run()}
           disabled={disabled}
           className={`rounded px-2 py-1 text-sm font-medium transition ${
             editor.isActive("bold")
               ? "bg-blue-600 text-white"
-              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              : "bg-ink/10 text-soft hover:bg-ink/20"
           }`}
         >
           B
@@ -47,7 +47,7 @@ const RichTextEditor = ({ value, onChange, disabled = false }: RichTextEditorPro
           className={`rounded px-2 py-1 text-sm font-medium transition ${
             editor.isActive("italic")
               ? "bg-blue-600 text-white"
-              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              : "bg-ink/10 text-soft hover:bg-ink/20"
           }`}
         >
           I
@@ -58,19 +58,19 @@ const RichTextEditor = ({ value, onChange, disabled = false }: RichTextEditorPro
           className={`rounded px-2 py-1 text-sm font-medium transition ${
             editor.isActive("heading")
               ? "bg-blue-600 text-white"
-              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              : "bg-ink/10 text-soft hover:bg-ink/20"
           }`}
         >
           H
         </button>
-        <div className="mx-1 border-r border-gray-600" />
+        <div className="mx-1 border-r border-ink/10" />
         <button
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           disabled={disabled}
           className={`rounded px-2 py-1 text-sm font-medium transition ${
             editor.isActive("bulletList")
               ? "bg-blue-600 text-white"
-              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              : "bg-ink/10 text-soft hover:bg-ink/20"
           }`}
         >
           •
@@ -81,7 +81,7 @@ const RichTextEditor = ({ value, onChange, disabled = false }: RichTextEditorPro
           className={`rounded px-2 py-1 text-sm font-medium transition ${
             editor.isActive("orderedList")
               ? "bg-blue-600 text-white"
-              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              : "bg-ink/10 text-soft hover:bg-ink/20"
           }`}
         >
           1.

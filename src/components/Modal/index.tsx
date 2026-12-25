@@ -134,12 +134,12 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-      <div className="w-full max-w-2xl rounded-2xl border border-white/10 bg-zinc-950 shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
+      <div className="w-full max-w-2xl rounded-2xl border border-ink/10 bg-page shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
         <ModalHeader setIsOpenModal={setIsOpenModal} />
 
         <div className="max-h-[calc(100vh-210px)] space-y-5 overflow-y-auto px-6 py-6 sm:px-8">
           <div className="space-y-2">
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">{intl.formatMessage({ id: "task.title" })}</label>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-muted">{intl.formatMessage({ id: "task.title" })}</label>
 
             <input
               type="text"
@@ -148,13 +148,13 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
               onChange={handleChange}
               value={taskData.title}
               placeholder={intl.formatMessage({ id: "task.placeholderTitle" })}
-              className={`w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 transition focus:bg-white/[0.05] focus:ring-2 ${errors.title ? "border-red-500/60 focus:border-red-500/60 focus:ring-red-500/10" : "border-white/10 focus:border-white/30 focus:ring-white/10"}`}
+              className={`w-full rounded-xl border bg-ink/3 px-4 py-3 text-sm text-ink outline-none placeholder:text-faint transition focus:bg-ink/5 focus:ring-2 ${errors.title ? "border-danger/60 focus:border-danger/60 focus:ring-danger/10" : "border-ink/10 focus:border-ink/30 focus:ring-ink/10"}`}
             />
-            {errors.title && <p className="text-xs text-red-400">{errors.title}</p>}
+            {errors.title && <p className="text-xs text-danger">{errors.title}</p>}
           </div>
 
           <div className="space-y-2">
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               {intl.formatMessage({ id: "task.description" })}
             </label>
 
@@ -164,10 +164,10 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
               rows={4}
               value={taskData.description}
               placeholder={intl.formatMessage({ id: "task.placeholderDescription" })}
-              className={`w-full resize-none rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 transition focus:bg-white/[0.05] focus:ring-2 ${errors.description ? "border-red-500/60 focus:border-red-500/60 focus:ring-red-500/10" : "border-white/10 focus:border-white/30 focus:ring-white/10"}`}
+              className={`w-full resize-none rounded-xl border bg-ink/3 px-4 py-3 text-sm text-ink outline-none placeholder:text-faint transition focus:bg-ink/5 focus:ring-2 ${errors.description ? "border-danger/60 focus:border-danger/60 focus:ring-danger/10" : "border-ink/10 focus:border-ink/30 focus:ring-ink/10"}`}
             />
             {errors && (
-              <p className="text-xs text-red-400">{errors.description}</p>
+              <p className="text-xs text-danger">{errors.description}</p>
             )}
           </div>
 
@@ -192,7 +192,7 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
           </div>
 
           <div className="space-y-2">
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               {intl.formatMessage({ id: "task.dueDate" })}
             </label>
 
@@ -201,13 +201,13 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
               name="dueDate"
               value={taskData.dueDate}
               onChange={handleChange}
-              className={`w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-gray-300 outline-none transition focus:bg-white/[0.05] focus:ring-2 ${errors.dueDate ? "border-red-500/60 focus:border-red-500/60 focus:ring-red-500/10" : "border-white/10 focus:border-white/30 focus:ring-white/10"}`}
+              className={`w-full rounded-xl border bg-ink/3 px-4 py-3 text-sm text-soft outline-none transition focus:bg-ink/5 focus:ring-2 ${errors.dueDate ? "border-danger/60 focus:border-danger/60 focus:ring-danger/10" : "border-ink/10 focus:border-ink/30 focus:ring-ink/10"}`}
             />
-            {errors.dueDate && <p className="text-xs text-red-400">{errors.dueDate}</p>}
+            {errors.dueDate && <p className="text-xs text-danger">{errors.dueDate}</p>}
           </div>
 
           <div className="space-y-2">
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">{intl.formatMessage({ id: "task.modalTags" })}</label>
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-muted">{intl.formatMessage({ id: "task.modalTags" })}</label>
 
             <input
               type="text"
@@ -215,10 +215,10 @@ const Modal = ({ isOpenModal, setIsOpenModal }: ModalProps) => {
               onChange={handleChange}
               value={taskData.tags}
               placeholder={intl.formatMessage({ id: "task.placeholderTags" })}
-              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 transition focus:border-white/30 focus:bg-white/[0.05] focus:ring-2 focus:ring-white/10"
+              className="w-full rounded-xl border border-ink/10 bg-ink/3 px-4 py-3 text-sm text-ink outline-none placeholder:text-faint transition focus:border-ink/30 focus:bg-ink/5 focus:ring-2 focus:ring-ink/10"
             />
 
-            <p className="text-xs text-gray-600">{intl.formatMessage({ id: "task.tagHint" })}</p>
+            <p className="text-xs text-faint">{intl.formatMessage({ id: "task.tagHint" })}</p>
           </div>
         </div>
 

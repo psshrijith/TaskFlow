@@ -29,7 +29,7 @@ const EditableText = ({
         id={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={`w-full rounded-lg bg-zinc-900 px-3 py-2 text-white outline-none ${inputClassName}`}
+        className={`w-full rounded-lg bg-card px-3 py-2 text-ink outline-none ${inputClassName}`}
       />
     </>
   );

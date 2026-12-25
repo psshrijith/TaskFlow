@@ -9,12 +9,12 @@ type TaskContentProps = {
 };
 
 const TaskContent = ({ task, isEditing, onDescriptionChange }: TaskContentProps) => (
-  <main className="min-h-80 space-y-8 rounded-3xl border border-white/10 bg-zinc-900/90 p-6 shadow-2xl shadow-black/20 sm:p-8">
+  <main className="min-h-80 space-y-8 rounded-3xl border border-ink/10 bg-card/90 p-6 shadow-2xl shadow-black/5 dark:shadow-black/20 sm:p-8">
     <div>
-      <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+      <p className="text-xs uppercase tracking-[0.18em] text-faint">
         <FormattedMessage id="task.description" />
       </p>
-      <div className="mt-4 max-w-3xl leading-7 text-gray-300">
+      <div className="mt-4 max-w-3xl leading-7 text-soft">
         {isEditing ? (
           <RichTextEditor value={task.description} onChange={onDescriptionChange} />
         ) : (
@@ -25,7 +25,7 @@ const TaskContent = ({ task, isEditing, onDescriptionChange }: TaskContentProps)
 
     <div>
       {task.tags.length > 0 && (
-        <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+        <p className="text-xs uppercase tracking-[0.18em] text-faint">
           <FormattedMessage id="task.tags" />
         </p>
       )}
@@ -33,7 +33,7 @@ const TaskContent = ({ task, isEditing, onDescriptionChange }: TaskContentProps)
         {(Array.isArray(task.tags) ? task.tags : []).map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-white/10 bg-zinc-800 px-2.5 py-1 text-xs text-gray-300"
+            className="rounded-full border border-ink/10 bg-ink/10 px-2.5 py-1 text-xs text-soft"
           >
             {tag}
           </span>

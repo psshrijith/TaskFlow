@@ -30,7 +30,7 @@ const FormInput = ({ email, password, setEmail, setPassword }: FormInput) => {
           placeholder={intl.formatMessage({ id: "signup.emailPlaceholder" })}
           aria-label={intl.formatMessage({ id: "signin.emailLabel" })}
           autoComplete="email"
-          className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+          className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
           required
         />
       </div>
@@ -43,7 +43,7 @@ const FormInput = ({ email, password, setEmail, setPassword }: FormInput) => {
 
           <Link
             to="/forgot-password"
-            className="text-xs font-medium text-zinc-500 transition hover:text-zinc-900 hover:underline"
+            className="text-xs font-medium text-faint transition hover:text-ink hover:underline"
           >
             <FormattedMessage id="signin.forgotPassword" />
           </Link>
@@ -57,7 +57,7 @@ const FormInput = ({ email, password, setEmail, setPassword }: FormInput) => {
             onChange={(event) => setPassword?.(event.target.value)}
             placeholder="••••••••"
             autoComplete="current-password"
-            className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+            className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
             required
           />
 

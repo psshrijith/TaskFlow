@@ -36,8 +36,8 @@ const NavItem = ({ to, icon, label, isCollapsed }: NavItemProps) => {
         transition-all duration-200
         ${
           isActive
-            ? "bg-white/10 text-white shadow-sm"
-            : "text-gray-400 hover:bg-white/5 hover:text-white"
+            ? "bg-ink/10 text-ink shadow-sm"
+            : "text-muted hover:bg-ink/5 hover:text-ink"
         }
         ${isCollapsed ? "justify-center" : "gap-3"}
         `
@@ -72,24 +72,24 @@ const SideBar = ({ handleLogout }: SideBarProps) => {
       className={`
         sticky left-0 top-0 z-40
         flex h-screen flex-col
-        border-r border-white/1 text-white
-        shadow-2xl
+        border-r border-ink/10 text-ink
+        dark:shadow-2xl
         transition-all duration-300 ease-in-out
-        bg-linear-to-b from-black via-zinc-950 to-zinc-900
+        bg-linear-to-b from-page to-card
         ${isCollapsed ? "w-16" : "w-64"}
       `}
     >
       <div
         className={`
           flex h-16 shrink-0 items-center
-          border-b border-white/10
+          border-b border-ink/10
           px-3
           ${isCollapsed ? "justify-center" : "justify-between"}
         `}
       >
         {!isCollapsed && (
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-gray-950">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-page">
               <FontAwesomeIcon icon={faHouse} />
             </div>
 
@@ -106,10 +106,10 @@ const SideBar = ({ handleLogout }: SideBarProps) => {
             flex h-10 w-10 shrink-0
             items-center justify-center
             rounded-xl
-            text-gray-400
+            text-muted
             transition-all duration-200
-            hover:bg-white/10
-            hover:text-white
+            hover:bg-ink/10
+            hover:text-ink
             active:scale-95
           "
           aria-label={
@@ -134,16 +134,16 @@ const SideBar = ({ handleLogout }: SideBarProps) => {
         ))}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-ink/10 p-4">
         <button
           onClick={handleLogout}
           className="flex w-full items-center
               justify-center gap-3
               rounded-lg px-4 py-3
-              text-sm font-medium text-gray-300
+              text-sm font-medium text-soft
               transition-all duration-200
-              hover:bg-red-500/10
-              hover:text-red-400"
+              hover:bg-danger/10
+              hover:text-danger"
         >
           <FontAwesomeIcon icon={faArrowRightFromBracket} className="text-lg" />
           {!isCollapsed && <span>Logout</span>}

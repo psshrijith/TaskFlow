@@ -91,7 +91,7 @@ const Signin = () => {
           </div>
         </div>
 
-        <div className="flex flex-1 min-w-0 items-center justify-center bg-white px-6 py-16 text-zinc-900 sm:px-10 pt-60">
+        <div className="flex flex-1 min-w-0 items-center justify-center bg-page px-6 py-16 text-ink sm:px-10 pt-60">
           <div className="w-full max-w-md">
             <Link
               to="/"
@@ -101,7 +101,7 @@ const Signin = () => {
             </Link>
 
             <div className="mb-10">
-              <p className="mb-3 text-sm font-medium uppercase tracking-wide text-zinc-500">
+              <p className="mb-3 text-sm font-medium uppercase tracking-wide text-faint">
                 <FormattedMessage id="signin.formBadge" />
               </p>
 
@@ -109,15 +109,15 @@ const Signin = () => {
                 <FormattedMessage id="signin.formHeading" />
               </h2>
 
-              <p className="mt-3 text-zinc-500">
+              <p className="mt-3 text-faint">
                 <FormattedMessage id="signin.formDescription" />
               </p>
             </div>
 
             {error && (
-              <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div className="mb-6 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
                 <p className="font-semibold">Unable to sign in</p>
-                <p className="mt-0.5 text-xs text-red-600">{error}</p>
+                <p className="mt-0.5 text-xs text-danger">{error}</p>
               </div>
             )}
 
@@ -132,7 +132,7 @@ const Signin = () => {
               <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-xl bg-zinc-950 px-4 py-3.5 font-semibold text-white transition hover:bg-zinc-800 active:scale-[0.99] disabled:opacity-50"
+                  className="w-full rounded-xl bg-ink px-4 py-3.5 font-semibold text-page transition hover:bg-ink/90 active:scale-[0.99] disabled:opacity-50"
                 >
                   {isLoading ? (
                     "Signing in..."
@@ -143,20 +143,20 @@ const Signin = () => {
             </form>
 
             <div className="my-8 flex items-center gap-4">
-              <div className="h-px flex-1 bg-zinc-200" />
+              <div className="h-px flex-1 bg-ink/10" />
 
-              <span className="text-xs text-zinc-400">
+              <span className="text-xs text-faint">
                 <FormattedMessage id="signin.orText" />
               </span>
 
-              <div className="h-px flex-1 bg-zinc-200" />
+              <div className="h-px flex-1 bg-ink/10" />
             </div>
 
-            <p className="mt-8 text-center text-sm text-zinc-500">
+            <p className="mt-8 text-center text-sm text-faint">
               <FormattedMessage id="signin.signupPrompt" />{" "}
               <Link
                 to="/signup"
-                className="font-semibold text-zinc-900 hover:underline"
+                className="font-semibold text-ink hover:underline"
               >
                 <FormattedMessage id="signin.signupLink" />
               </Link>

@@ -8,11 +8,11 @@ const EmptyState = ({ title, description }: EmptyStateProps) => {
     <div className="flex flex-col min-h-screen items-center justify-center text-center">
       <div className="mb-4 text-5xl">📋</div>
 
-      <h2 className="text-xl font-semibold text-white">
+      <h2 className="text-xl font-semibold text-ink">
         {title}
       </h2>
 
-      <p className="mt-2 max-w-sm text-sm text-gray-500">
+      <p className="mt-2 max-w-sm text-sm text-faint">
         {description}
       </p>
     </div>

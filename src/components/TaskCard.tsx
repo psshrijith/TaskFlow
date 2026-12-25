@@ -24,7 +24,7 @@ const TaskCard = ({
   const isOverdue = due.isPast && status !== "done";
 
   return (
-    <article className="group relative flex min-h-48 flex-col rounded-2xl border border-white/10 bg-zinc-900 p-5 transition hover:border-white/20 hover:bg-zinc-800/70">
+    <article className="group relative flex min-h-48 flex-col rounded-2xl border border-ink/10 bg-card p-5 transition hover:border-ink/20 hover:bg-ink/5">
       <div className="flex h-7 items-center justify-between">
         <span
           className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle.badge}`}
@@ -37,23 +37,23 @@ const TaskCard = ({
           type="button"
           aria-label={intl.formatMessage({ id: "task.deleteTask" })}
           onClick={() => handleDeleteTask?.(String(id))}
-          className="relative z-10 flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-red-500/10 hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100 pointer-fine:opacity-0"
+          className="relative z-10 flex h-7 w-7 items-center justify-center rounded-lg text-faint transition hover:bg-danger/10 hover:text-danger focus-visible:opacity-100 group-hover:opacity-100 pointer-fine:opacity-0"
         >
           <FontAwesomeIcon icon={faTrash} className="text-xs" />
         </button>
       </div>
 
-      <h2 className="mt-4 truncate font-semibold text-white">
+      <h2 className="mt-4 truncate font-semibold text-ink">
         {/* The ::after layer makes the whole card clickable */}
         <Link
           to={`/task/${id}`}
-          className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-white/40"
+          className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ink/40"
         >
           {title}
         </Link>
       </h2>
 
-      <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-zinc-400">
+      <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">
         {htmlToText(description)}
       </p>
 
@@ -62,7 +62,7 @@ const TaskCard = ({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-white/5 px-2 py-0.5 text-xs text-zinc-400"
+              className="rounded-md bg-ink/5 px-2 py-0.5 text-xs text-muted"
             >
               {tag}
             </span>
@@ -71,7 +71,7 @@ const TaskCard = ({
       )}
 
       <div className="mt-auto flex items-center justify-between pt-5 text-xs font-medium">
-        <span className={isOverdue ? "text-red-400" : "text-zinc-500"}>
+        <span className={isOverdue ? "text-danger" : "text-faint"}>
           <FontAwesomeIcon icon={faCalendar} className="mr-1.5" />
           {isOverdue && `${intl.formatMessage({ id: "task.overdue" })} · `}
           {due.label}

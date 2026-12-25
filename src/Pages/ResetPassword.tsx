@@ -82,29 +82,29 @@ const ResetPassword = () => {
           </div>
         </div>
 
-        <div className="flex flex-1 min-w-0 items-center justify-center bg-white px-6 py-16 text-zinc-900 sm:px-10">
+        <div className="flex flex-1 min-w-0 items-center justify-center bg-page px-6 py-16 text-ink sm:px-10">
           <div className="w-full max-w-md">
             <Link to="/" className="mb-16 block text-center text-2xl font-bold lg:hidden">
               TaskFlow
             </Link>
 
             <div className="mb-8">
-              <p className="mb-2 text-sm font-medium uppercase tracking-wide text-zinc-500">
+              <p className="mb-2 text-sm font-medium uppercase tracking-wide text-faint">
                 New Password
               </p>
               <h2 className="text-4xl font-bold tracking-tight">Reset Password</h2>
-              <p className="mt-3 text-zinc-500">Enter your new password below.</p>
+              <p className="mt-3 text-faint">Enter your new password below.</p>
             </div>
 
             {error && (
-              <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div className="mb-6 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
                 <p className="font-semibold">Error</p>
-                <p className="mt-0.5 text-xs text-red-600">{error}</p>
+                <p className="mt-0.5 text-xs text-danger">{error}</p>
               </div>
             )}
 
             {success ? (
-              <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-center text-green-700">
+              <div className="rounded-xl border border-success/30 bg-success/10 p-6 text-center text-success">
                 <h3 className="text-lg font-semibold">Password Reset Successful!</h3>
                 <p className="mt-2 text-sm">
                   Your password has been updated. Redirecting you to sign in...
@@ -113,7 +113,7 @@ const ResetPassword = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-zinc-700">
+                  <label htmlFor="password" className="block text-sm font-medium text-soft">
                     New Password
                   </label>
                   <input
@@ -123,12 +123,12 @@ const ResetPassword = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-2 w-full rounded-xl border border-zinc-200 px-4 py-3 text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 text-ink placeholder:text-faint focus:border-ink focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-zinc-700">
+                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-soft">
                     Confirm New Password
                   </label>
                   <input
@@ -138,23 +138,23 @@ const ResetPassword = () => {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-2 w-full rounded-xl border border-zinc-200 px-4 py-3 text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 text-ink placeholder:text-faint focus:border-ink focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-xl bg-zinc-950 px-4 py-3.5 font-semibold text-white transition hover:bg-zinc-800 active:scale-[0.99] disabled:opacity-50"
+                  className="w-full rounded-xl bg-ink px-4 py-3.5 font-semibold text-page transition hover:bg-ink/90 active:scale-[0.99] disabled:opacity-50"
                 >
                   {isLoading ? "Updating..." : "Update Password"}
                 </button>
               </form>
             )}
 
-            <p className="mt-8 text-center text-sm text-zinc-500">
+            <p className="mt-8 text-center text-sm text-faint">
               Back to{" "}
-              <Link to="/login" className="font-semibold text-zinc-900 hover:underline">
+              <Link to="/login" className="font-semibold text-ink hover:underline">
                 Sign in
               </Link>
             </p>

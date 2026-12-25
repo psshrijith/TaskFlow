@@ -56,7 +56,7 @@ const Signup = () => {
         duration: 0.6,
         ease: "easeOut",
       }}
-      className="min-h-screen bg-white"
+      className="min-h-screen bg-page"
     >
       <div className="min-h-screen bg-zinc-950 text-white">
         <div className="w-full min-h-screen flex">
@@ -115,7 +115,7 @@ const Signup = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-center bg-white px-10 py-20 text-zinc-900 flex-1 min-w-0">
+          <div className="flex items-center justify-center bg-page px-10 py-20 text-ink flex-1 min-w-0">
             <div className="w-full max-w-md flex-1 pt-40">
               <Link
                 to="/"
@@ -125,7 +125,7 @@ const Signup = () => {
               </Link>
 
               <div className="mb-10">
-                <p className="mb-3 text-sm font-medium text-zinc-500">
+                <p className="mb-3 text-sm font-medium text-faint">
                   <FormattedMessage id="signup.formBadge" />
                 </p>
 
@@ -133,13 +133,13 @@ const Signup = () => {
                   <FormattedMessage id="signup.formHeading" />
                 </h2>
 
-                <p className="mt-3 text-zinc-500">
+                <p className="mt-3 text-faint">
                   <FormattedMessage id="signup.formDescription" />
                 </p>
               </div>
 
               {(error || passwordError) && (
-                <div className="mb-6 rounded-xl bg-red-50 p-4 text-sm text-red-600 border border-red-200">
+                <div className="mb-6 rounded-xl bg-danger/10 p-4 text-sm text-danger border border-danger/30">
                   {error || passwordError}
                 </div>
               )}
@@ -164,7 +164,7 @@ const Signup = () => {
                     aria-label={intl.formatMessage({
                       id: "signup.nameLabel",
                     })}
-                    className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+                    className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
                     required
                   />
                 </div>
@@ -188,7 +188,7 @@ const Signup = () => {
                     aria-label={intl.formatMessage({
                       id: "signup.phoneLabel",
                     })}
-                    className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+                    className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
                   />
                 </div>
 
@@ -211,7 +211,7 @@ const Signup = () => {
                     aria-label={intl.formatMessage({
                       id: "signup.emailLabel",
                     })}
-                    className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+                    className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
                     required
                   />
                 </div>
@@ -222,7 +222,7 @@ const Signup = () => {
                       <FormattedMessage id="signup.passwordLabel" />
                     </label>
 
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-faint">
                       <FormattedMessage id="signup.passwordNote" />
                     </span>
                   </div>
@@ -234,13 +234,13 @@ const Signup = () => {
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-xl border border-zinc-200 px-4 py-3.5 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-4 focus:ring-zinc-100"
+                      className="w-full rounded-xl border border-ink/15 px-4 py-3.5 outline-none transition placeholder:text-faint focus:border-ink focus:ring-4 focus:ring-ink/10"
                       required
                       minLength={6}
                     />
 
                     <button 
-                        className="absolute top-1/2 right-3 -translate-y-1/2 disabled:cursor-not-allowed disabled:text-zinc-200"
+                        className="absolute top-1/2 right-3 -translate-y-1/2 disabled:cursor-not-allowed disabled:text-ink/20"
                         onClick={()=> setShowPassword((prev)=> !prev)} 
                         disabled={password.length===0}
                       >
@@ -252,7 +252,7 @@ const Signup = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full rounded-xl bg-zinc-950 px-4 py-3.5 font-semibold text-white transition hover:bg-zinc-800 active:scale-[0.99] disabled:opacity-50"
+                  className="w-full rounded-xl bg-ink px-4 py-3.5 font-semibold text-page transition hover:bg-ink/90 active:scale-[0.99] disabled:opacity-50"
                 >
                   {isLoading ? (
                     "Signing up..."
@@ -263,18 +263,18 @@ const Signup = () => {
               </form>
 
               <div className="my-8 flex items-center gap-4">
-                <div className="h-px flex-1 bg-zinc-200" />
-                <span className="text-xs text-zinc-400">
+                <div className="h-px flex-1 bg-ink/10" />
+                <span className="text-xs text-faint">
                   <FormattedMessage id="signup.orText" />
                 </span>
-                <div className="h-px flex-1 bg-zinc-200" />
+                <div className="h-px flex-1 bg-ink/10" />
               </div>
 
-              <p className="text-center text-sm text-zinc-500">
+              <p className="text-center text-sm text-faint">
                 <FormattedMessage id="signup.loginPrompt" />{" "}
                 <Link
                   to="/login"
-                  className="font-semibold text-zinc-900 hover:underline"
+                  className="font-semibold text-ink hover:underline"
                 >
                   <FormattedMessage id="signup.loginLink" />
                 </Link>

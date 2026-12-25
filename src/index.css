@@ -1,5 +1,50 @@
 @import "tailwindcss";
 
+/* Make "dark:" follow the theme setting instead of the computer's setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
+:root {
+  color-scheme: light;
+  --page: #f4f4f5;
+  --card: #ffffff;
+  --ink: #18181b;
+  --soft: #3f3f46;
+  --muted: #52525b;
+  --faint: #686871;
+  --danger: #b91c1c;
+  --success: #047857;
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+  --page: #09090b;
+  --card: #18181b;
+  --ink: #ffffff;
+  --soft: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #85858f;
+  --danger: #f87171;
+  --success: #34d399;
+}
+
+/* Turn the variables into classes: bg-page, text-ink, border-ink/10... */
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+}
+
+body {
+  background-color: var(--page);
+}
+
 #root{
     width: 100vw;
     height: 100vh;

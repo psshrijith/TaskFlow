@@ -38,13 +38,13 @@ const TaskProperties = ({
   ];
 
   return (
-    <aside className="h-fit rounded-3xl bg-zinc-900/90 p-3 shadow-2xl shadow-black/20 xl:sticky xl:top-8">
-      <p className="px-3 pb-3 pt-2 text-xs font-medium uppercase tracking-[0.18em] text-gray-500">
+    <aside className="h-fit rounded-3xl bg-card/90 p-3 shadow-2xl shadow-black/5 dark:shadow-black/20 xl:sticky xl:top-8">
+      <p className="px-3 pb-3 pt-2 text-xs font-medium uppercase tracking-[0.18em] text-faint">
         <FormattedMessage id="task.details" />
       </p>
 
-      <div className="rounded-2xl bg-white/3 px-3 py-4">
-        <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+      <div className="rounded-2xl bg-ink/3 px-3 py-4">
+        <p className="text-xs uppercase tracking-[0.18em] text-faint">
           <FormattedMessage id="task.status" />
         </p>
         {isEditing ? (
@@ -66,8 +66,8 @@ const TaskProperties = ({
         )}
       </div>
 
-      <div className="mt-2 rounded-2xl bg-white/3 px-3 py-4">
-        <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+      <div className="mt-2 rounded-2xl bg-ink/3 px-3 py-4">
+        <p className="text-xs uppercase tracking-[0.18em] text-faint">
           <FormattedMessage id="task.priority" />
         </p>
         {isEditing ? (
@@ -88,11 +88,11 @@ const TaskProperties = ({
         )}
       </div>
 
-      <div className="mt-2 rounded-2xl bg-white/3 px-3 py-4">
-        <p className="text-xs uppercase tracking-[0.18em] text-gray-500">
+      <div className="mt-2 rounded-2xl bg-ink/3 px-3 py-4">
+        <p className="text-xs uppercase tracking-[0.18em] text-faint">
           <FormattedMessage id="task.dueDate" />
         </p>
-        <p className="mt-2 text-sm font-medium text-gray-200">{task.dueDate}</p>
+        <p className="mt-2 text-sm font-medium text-soft">{task.dueDate}</p>
       </div>
     </aside>
   );

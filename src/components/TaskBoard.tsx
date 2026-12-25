@@ -47,14 +47,14 @@ const TaskBoard = ({ tasks, handleDeleteTask, handleMoveTask }: TaskBoardProps) 
             onDrop={(event) => handleDrop(event, status)}
             className={`min-w-0 rounded-2xl border p-3 transition ${
               hoveredColumn === status
-                ? "border-white/30 bg-white/8"
-                : "border-white/5 bg-white/3"
+                ? "border-ink/30 bg-ink/8"
+                : "border-ink/5 bg-ink/3"
             }`}
           >
-            <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-medium text-zinc-200">
+            <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-medium text-soft">
               <span className={`h-2 w-2 rounded-full ${dot}`} />
               {name}
-              <span className="ml-auto rounded-full bg-white/5 px-2 py-0.5 text-xs text-zinc-400">
+              <span className="ml-auto rounded-full bg-ink/5 px-2 py-0.5 text-xs text-muted">
                 {columnTasks.length}
               </span>
             </h2>
@@ -82,7 +82,7 @@ const TaskBoard = ({ tasks, handleDeleteTask, handleMoveTask }: TaskBoardProps) 
               ))}
 
               {columnTasks.length === 0 && (
-                <p className="rounded-xl border border-dashed border-white/10 py-8 text-center text-sm text-zinc-500">
+                <p className="rounded-xl border border-dashed border-ink/10 py-8 text-center text-sm text-faint">
                   {intl.formatMessage({ id: "board.emptyColumn" })}
                 </p>
               )}

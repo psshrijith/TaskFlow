@@ -14,9 +14,9 @@ const AppLayout = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-zinc-950 text-white">
+    <div className="flex min-h-screen bg-page text-ink">
       <SideBar handleLogout={handleLogout} />
-      <main className="min-h-screen flex-1 bg-[radial-gradient(circle_at_top_right,rgba(63,63,70,0.2),transparent_35%)]">
+      <main className="min-h-screen flex-1 dark:bg-[radial-gradient(circle_at_top_right,rgba(63,63,70,0.2),transparent_35%)]">
         <Outlet />
       </main>
     </div>

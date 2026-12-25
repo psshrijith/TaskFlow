@@ -45,7 +45,7 @@ const TaskDetails = () => {
 
   if (!task) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-6 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-page px-6 text-ink">
         <div className="text-center">
           <h2 className="text-2xl font-semibold">
             <FormattedMessage id="task.notFound" />
@@ -53,7 +53,7 @@ const TaskDetails = () => {
           <button
             type="button"
             onClick={() => navigate("/dashboard")}
-            className="mt-4 text-sm text-gray-400 transition hover:text-white"
+            className="mt-4 text-sm text-muted transition hover:text-ink"
           >
             <FormattedMessage id="task.backToDashboard" />
           </button>
@@ -103,17 +103,17 @@ const TaskDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#27272a_0,_#09090b_42rem)] px-4 py-6 text-white sm:px-8 sm:py-10 lg:px-12">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_var(--card)_0,_var(--page)_42rem)] px-4 py-6 text-ink sm:px-8 sm:py-10 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <button
           type="button"
           onClick={() => navigate("/dashboard")}
-          className="mb-6 inline-flex rounded-lg px-2 py-1 text-sm text-gray-400 transition hover:bg-white/5 hover:text-white"
+          className="mb-6 inline-flex rounded-lg px-2 py-1 text-sm text-muted transition hover:bg-ink/5 hover:text-ink"
         >
           <FormattedMessage id="task.back" />
         </button>
 
-        <section className="rounded-3xl border border-white/10 bg-zinc-900/80 p-2 shadow-2xl shadow-black/20 backdrop-blur sm:p-6">
+        <section className="rounded-3xl border border-ink/10 bg-card/80 p-2 shadow-2xl shadow-black/5 dark:shadow-black/20 backdrop-blur sm:p-6">
           <TaskHeader
             task={editedTask}
             isEditing={editState.isEditing}

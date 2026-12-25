@@ -51,19 +51,19 @@ const Dashboard = () => {
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-5 sm:px-8">
+      <div className="flex items-center justify-between border-b border-ink/10 px-4 py-5 sm:px-8">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-faint">
             Workspace
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
             My tasks
           </h1>
         </div>
 
         <div className="flex justify-between gap-3">
           <button
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-gray-950 transition hover:bg-gray-200"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-page transition hover:bg-ink/90"
             onClick={() => setIsOpenModal(true)}
           >
             <FontAwesomeIcon icon={faPlus} />
@@ -73,14 +73,14 @@ const Dashboard = () => {
           <div className="relative">
             <FontAwesomeIcon
               icon={faSearch}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
             />
             <input
               type="text"
               value={searchValue}
               placeholder="Search tasks"
               onChange={handleSearch}
-              className="w-full rounded-lg border border-white/20 bg-zinc-900 py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-gray-400"
+              className="w-full rounded-lg border border-ink/20 bg-card py-2.5 pl-10 pr-3 text-sm text-ink placeholder:text-muted"
             />
           </div>
         </div>
